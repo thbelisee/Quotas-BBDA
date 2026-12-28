@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Suivi collecte BBDA</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{--bg:#f6f7f5;--surface:#fff;--ink:#1b1f1c;--muted:#626a64;--line:#e1e4df;--track:#e9ece7;--accent:#257de0;--accent-soft:#e3eefb;--zero:#a3aaa4;--f-head:'Space Grotesk',system-ui,sans-serif;--f-body:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141714;--surface:#1c201d;--ink:#eef1ee;--muted:#9aa39c;--line:#2c312d;--track:#2a2f2b;--accent:#338ced;--accent-soft:#1c2c40;--zero:#667068;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141714;--surface:#1c201d;--ink:#eef1ee;--muted:#9aa39c;--line:#2c312d;--track:#2a2f2b;--accent:#338ced;--accent-soft:#1c2c40;--zero:#667068;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--f-body);padding:24px 16px 40px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+#panel{display:flex;flex-direction:column;gap:20px}
+h1,h2{font-family:var(--f-head);font-weight:600;margin:0;text-wrap:balance}h1{font-size:26px}h2{font-size:16px}
+.sub{color:var(--muted);margin:4px 0 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:500 14px var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi,.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.kpi .v{font:600 30px var(--f-head);font-variant-numeric:tabular-nums;margin-top:2px}
+.kpi .s{color:var(--muted);font-size:12px}
+.card{padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card p{color:var(--muted);margin:0;font-size:13px}
+.rows{display:flex;flex-direction:column;gap:10px}
+.crow{display:grid;grid-template-columns:110px 1fr 150px;gap:12px;align-items:center}
+.crow .n{font-weight:500}
+.bar{height:12px;background:var(--track);border-radius:6px;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:6px 4px 4px 6px}
+.crow .t{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.crow .t span{color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:150px}
+th{font-weight:500;color:var(--muted);font-size:12px}
+td.z{color:var(--zero)}td.c,tfoot td{font-weight:600}tfoot td{border-bottom:0}
+.heat{display:inline-block;min-width:28px;padding:2px 6px;border-radius:5px;background:var(--accent-soft);font-weight:600;text-align:center}
+small{color:var(--muted);font-weight:400}
+.foot{color:var(--muted);font-size:12px;display:flex;flex-direction:column;gap:4px}
+@media (max-width:560px){.crow{grid-template-columns:1fr;gap:4px}.crow .t{text-align:left}h1{font-size:22px}}
+</style>
+<div class="wrap">
+<header><h1>Suivi de collecte BBDA</h1><p class="sub">Évaluation PSDI 2021-2025 / PSD 2027-2031 · données exportées le 28 décembre 2026</p></header>
+<div class="tabs" role="tablist" id="tabs"></div>
+<main id="panel"></main>
+<div class="foot"><span>Quota par enquêteur : répartition égale du quota de sa zone (Kadiogo 20, Guiriko 16, Nando 18, Nakambé 14 par base).</span><span>Toutes les fiches reçues sont comptées, qu’elles soient validées ou en attente de validation par le superviseur.</span></div>
+</div>
+<script>
+var DATA={"membres": [{"cat": "Musique/droits d’auteur", "zone": "Nando", "agent": "HIEN Tienzoutouo - KOUDOUGOU", "date": "2026-12-23", "ok": true}, {"cat": "Musique/droits d’auteur", "zone": "Nando", "agent": "HIEN Tienzoutouo - KOUDOUGOU", "date": "2026-12-23", "ok": true}, {"cat": "Musique/droits d’auteur", "zone": "Nando", "agent": "HIEN Tienzoutouo - KOUDOUGOU", "date": "2026-12-23", "ok": true}, {"cat": "Musique/droits voisins", "zone": "Nando", "agent": "HIEN Tienzoutouo - KOUDOUGOU", "date": "2026-12-23", "ok": true}, {"cat": "Musique/droits voisins", "zone": "Nando", "agent": "HIEN Tienzoutouo - KOUDOUGOU", "date": "2026-12-23", "ok": true}, {"cat": "Musique/droits d’auteur", "zone": "Kadiogo", "agent": "YAMEOGO Mouniratou - OUAGA", "date": "2026-12-24", "ok": false}, {"cat": "Musique/droits voisins", "zone": "Kadiogo", "agent": "YAMEOGO Mouniratou - OUAGA", "date": "2026-12-24", "ok": false}, {"cat": "Musique/droits d’auteur", "zone": "Nando", "agent": "HIEN Tienzoutouo - KOUDOUGOU", "date": "2026-12-25", "ok": true}, {"cat": "Art dramatique/droits d’auteur", "zone": "Kadiogo", "agent": "SABA Daniel - OUAGA", "date": "2026-12-22", "ok": false}, {"cat": "Musique/droits d’auteur", "zone": "Kadiogo", "agent": "SABA Daniel - OUAGA", "date": "2026-12-24", "ok": false}, {"cat": "Musique/droits d’auteur", "zone": "Kadiogo", "agent": "SABA Daniel - OUAGA", "date": "2026-12-24", "ok": false}, {"cat": "Littérature", "zone": "Kadiogo", "agent": "YAMEOGO Mouniratou - OUAGA", "date": "2026-12-24", "ok": false}, {"cat": "Musique/droits voisins", "zone": "Kadiogo", "agent": "YAMEOGO Mouniratou - OUAGA", "date": "2026-12-24", "ok": false}, {"cat": "Musique/droits voisins", "zone": "Kadiogo", "agent": "YAMEOGO Mouniratou - OUAGA", "date": "2026-12-24", "ok": false}, {"cat": "Musique/droits voisins", "zone": "Kadiogo", "agent": "YAMEOGO Mouniratou - OUAGA", "date": "2026-12-26", "ok": false}, {"cat": "Musique/droits voisins", "zone": "Guiriko", "agent": "MILLOGO Estelle - BOBO", "date": "2026-12-23", "ok": false}, {"cat": "Art dramatique/droits d’auteur", "zone": "Guiriko", "agent": "MILLOGO Estelle - BOBO", "date": "2026-12-24", "ok": false}, {"cat": "Musique/droits d’auteur", "zone": "Guiriko", "agent": "MILLOGO Estelle - BOBO", "date": "2026-12-23", "ok": false}, {"cat": "Musique/droits voisins", "zone": "Guiriko", "agent": "MILLOGO Estelle - BOBO", "date": "2026-12-23", "ok": false}, {"cat": "Musique/droits voisins", "zone": "Guiriko", "agent": "MILLOGO Estelle - BOBO", "date": "2026-12-23", "ok": false}, {"cat": "Musique/droits voisins", "zone": "Guiriko", "agent": "MILLOGO Estelle - BOBO", "date": "2026-12-23", "ok": false}, {"cat": "Musique/droits voisins", "zone": "Guiriko", "agent": "MILLOGO Estelle - BOBO", "date": "2026-12-23", "ok": false}, {"cat": "Musique/droits d’auteur", "zone": "Kadiogo", "agent": "YAMEOGO Mouniratou - OUAGA", "date": "2026-12-26", "ok": false}, {"cat": "Musique/droits voisins", "zone": "Kadiogo", "agent": "YAMEOGO Mouniratou - OUAGA", "date": "2026-12-26", "ok": false}], "utilisateurs": [{"cat": "Usager moyen", "zone": "Nando", "agent": "HIEN Tienzoutouo - KOUDOUGOU", "date": "2026-12-24", "ok": true}, {"cat": "Usager moyen", "zone": "Guiriko", "agent": "MILLOGO Estelle - BOBO", "date": "2026-12-26", "ok": false}, {"cat": "Gros usager", "zone": "Guiriko", "agent": "MILLOGO Estelle - BOBO", "date": "2026-12-26", "ok": false}, {"cat": "Usager moyen", "zone": "Guiriko", "agent": "MILLOGO Estelle - BOBO", "date": "2026-12-27", "ok": false}, {"cat": "Usager moyen", "zone": "Guiriko", "agent": "MILLOGO Estelle - BOBO", "date": "2026-12-27", "ok": false}, {"cat": "Usager moyen", "zone": "Kadiogo", "agent": "YAMEOGO Mouniratou - OUAGA", "date": "2026-12-26", "ok": false}]};
+var Z=["Kadiogo","Guiriko","Nando","Nakambé"];
+var AG=[["SABA Daniel",0],["OUBDA Teebamba Falida Alida",0],["MIHIN Judith Stacy",0],["OUEDRAOGO Davies Stéphane",0],["KAMGA Gaël Jordan",0],["YAMEOGO Mouniratou",0],["MILLOGO Estelle",1],["PALENFO Sié",1],["PODA Larissa",1],["HIEN Tienzoutouo",2],["ZIDOUEMBA Timothé",3]];
+var AQ=[20,16,18,14];
+var BASES=[
+{id:"membres",label:"Membres et ayants droit",cats:[
+["Musique/droits d’auteur",[23,9,3,3]],["Musique/droits voisins",[64,25,10,8]],["Littérature",[16,7,2,2]],["Art dramatique/droits d’auteur",[1,1,0,0]],["Art dramatique/droits voisins",[5,2,1,0]],["Arts graphiques et plastiques",[2,1,1,0]],["Chorégraphie",[1,0,0,0]],["Audiovisuel",[5,2,1,1]],["Adhésions non ventilées à identifier",[3,1,0,0]]]},
+{id:"utilisateurs",label:"Utilisateurs et exploitants",cats:[
+["Gros usager",[107,42,16,13]],["Usager moyen",[12,5,2,1]],["Petit usager",[1,1,0,0]]]}];
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"'").trim()}
+function sum(a){return a.reduce(function(x,y){return x+y},0)}
+function fmt(n,q){return q>0?String(Math.round(n/q*1000)/10).replace(".",",")+" %":"—"}
+function fd(d){return d.split("-").reverse().join("/")}
+function cell(n){return n?'<td><span class="heat">'+n+'</span></td>':'<td class="z">0</td>'}
+function agentIdx(a){var k=norm(String(a).split(" - ")[0]);for(var i=0;i<AG.length;i++){if(norm(AG[i][0]).split(" ").sort().join()===k.split(" ").sort().join())return i}return -1}
+function render(b){
+ var R=DATA[b.id],tc=R.length,zq=Z.map(function(_,i){return sum(b.cats.map(function(c){return c[1][i]}))}),tq=sum(zq);
+ var zc=Z.map(function(z){return R.filter(function(r){return r.zone===z}).length});
+ var dates=R.map(function(r){return r.date}).sort();
+ var m=AG.map(function(_,i){return Z.map(function(z){return R.filter(function(r){return agentIdx(r.agent)===i&&r.zone===z}).length})});
+ var unk=R.filter(function(r){return agentIdx(r.agent)<0}).length;
+ var act=m.filter(function(x){return sum(x)>0}).length,ok=R.filter(function(r){return r.ok}).length;
+ function kpi(l,v,s){return'<div class="kpi"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>'}
+ var h='<div class="kpis">'+kpi("Fiches collectées",tc,tc?"du "+fd(dates[0])+" au "+fd(dates[tc-1]):"aucune fiche reçue")+kpi("Quota prévu",tq,"fiches")+kpi("Taux de collecte",fmt(tc,tq),Math.max(tq-tc,0)+" fiches restantes")+kpi("Enquêteurs actifs",act,"sur "+AG.length+" dans la liste")+kpi("Fiches validées",ok,(tc-ok)+" en attente")+'</div>';
+ h+='<section class="card"><h2>Taux de collecte par zone</h2><p>Zone de rattachement retenue pour le quota.</p><div class="rows">';
+ Z.forEach(function(z,i){h+='<div class="crow"><div class="n">'+z+'</div><div class="bar"><i style="width:'+Math.min(zc[i]/zq[i],1)*100+'%"></i></div><div class="t"><b>'+fmt(zc[i],zq[i])+'</b> <span>('+zc[i]+' / '+zq[i]+')</span></div></div>'});
+ h+='</div></section>';
+ h+='<section class="card"><h2>Collectes par enquêteur et par zone</h2><div class="scroll"><table><thead><tr><th>Enquêteur</th>'+Z.map(function(z){return'<th>'+z+'</th>'}).join("")+'<th>Total</th><th>Quota</th><th>Taux</th></tr></thead><tbody>';
+ AG.forEach(function(a,i){var t=sum(m[i]),q=AQ[a[1]];h+='<tr><td>'+a[0]+'</td>'+m[i].map(cell).join("")+'<td class="c">'+t+'</td><td>'+q+'</td><td class="c">'+fmt(t,q)+'</td></tr>'});
+ if(unk)h+='<tr><td>Agent non identifié</td><td colspan="4"></td><td>'+unk+'</td><td>0</td><td>—</td></tr>';
+ h+='</tbody><tfoot><tr><td>Total</td>'+zc.map(function(x){return'<td>'+x+'</td>'}).join("")+'<td>'+tc+'</td><td>'+tq+'</td><td>'+fmt(tc,tq)+'</td></tr></tfoot></table></div></section>';
+ h+='<section class="card"><h2>Taux par catégorie et par zone</h2><p>Dans chaque case : fiches collectées / quota.</p><div class="scroll"><table><thead><tr><th>Catégorie</th>'+Z.map(function(z){return'<th>'+z+'</th>'}).join("")+'<th>Total</th><th>Taux</th></tr></thead><tbody>';
+ var seen=0;
+ b.cats.forEach(function(c){var rs=R.filter(function(r){return norm(r.cat)===norm(c[0])});seen+=rs.length;
+  h+='<tr><td>'+c[0]+'</td>'+Z.map(function(z,i){var n=rs.filter(function(r){return r.zone===z}).length,q=c[1][i];return'<td'+(n?'':' class="z"')+'>'+(n?'<span class="heat">'+n+'</span>':'0')+' <small>/ '+q+'</small></td>'}).join("")+'<td class="c">'+rs.length+' <small>/ '+sum(c[1])+'</small></td><td class="c">'+fmt(rs.length,sum(c[1]))+'</td></tr>'});
+ if(seen<tc)h+='<tr><td>Autre catégorie (hors quota)</td><td colspan="4"></td><td>'+(tc-seen)+'</td><td>—</td></tr>';
+ h+='</tbody><tfoot><tr><td>Total</td>'+Z.map(function(_,i){return'<td>'+zc[i]+' <small>/ '+zq[i]+'</small></td>'}).join("")+'<td>'+tc+' <small>/ '+tq+'</small></td><td>'+fmt(tc,tq)+'</td></tr></tfoot></table></div></section>';
+ return h}
+function show(id){var b=BASES.filter(function(x){return x.id===id})[0]||BASES[0];
+ document.getElementById("panel").innerHTML=render(b);
+ document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-selected",t.dataset.id===b.id)})}
+document.getElementById("tabs").innerHTML=BASES.map(function(b){return'<button class="tab" role="tab" data-id="'+b.id+'">'+b.label+'</button>'}).join("");
+document.getElementById("tabs").addEventListener("click",function(e){var t=e.target.closest(".tab");if(t)show(t.dataset.id)});
+show(location.hash.slice(1));
+</script>
+
+</body></html>
